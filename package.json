@@ -1,0 +1,14 @@
+{
+  "name": "mini-ecom-stripe",
+  "version": "1.0.0",
+  "description": "Mini e-commerce app with one product and Stripe Checkout.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4",
+    "stripe": "^12.0.0"
+    ,"dotenv": "^16.1.5"
+  }
+}
