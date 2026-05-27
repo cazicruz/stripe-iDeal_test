@@ -82,7 +82,6 @@ app.post(
   const payload = request.body;
   // console.log('Received webhook:', payload);
   const sig = request.headers['stripe-signature'];
-  console.log('Received webhook with signature:', sig);
 
   let event;
 
@@ -96,8 +95,8 @@ app.post(
     event.type === 'checkout.session.completed'
     || event.type === 'checkout.session.async_payment_succeeded'
   ) {
+        console.log('Checkout session completed:', event.data);
     await fulfillCheckout(event.data.object.id);
-    console.log('Checkout session completed:', event.data);
   }
 
   response.status(200).end();
@@ -105,5 +104,4 @@ app.post(
 
 app.listen(port, () => {
   console.log(`Server listening on http://localhost:${port}`);
-  console.log('Set STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY before starting for Stripe integration.');
 });
